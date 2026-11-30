@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  games     Game[]
+
+  @@map("users")
+}
+
+model Game {
+  id        Int      @id @default(autoincrement())
+  title     String
+  genre     String
+  platform  String
+  status    String   @default("Wishlist") // Wishlist | Sedang Dimainkan | Selesai
+  rating    Int      @default(8)
+  notes     String?
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("games")
+}
