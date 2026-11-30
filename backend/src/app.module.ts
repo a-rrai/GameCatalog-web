@@ -8,7 +8,6 @@ import { GamesModule } from './games/games.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    // Konfigurasi dasar rate limiter
     ThrottlerModule.forRoot([
       {
         ttl: 60000,

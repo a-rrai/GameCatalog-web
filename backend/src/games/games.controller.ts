@@ -15,7 +15,6 @@ import { GamesService } from './games.service';
 import { CreateGameDto } from './dto/create-game.dto';
 import { UpdateGameDto } from './dto/update-game.dto';
 
-// Seluruh endpoint CRUD di controller ini diproteksi oleh JwtAuthGuard
 @UseGuards(JwtAuthGuard)
 @Controller('games')
 export class GamesController {

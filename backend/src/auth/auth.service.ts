@@ -25,7 +25,6 @@ export class AuthService {
       throw new ConflictException('Email sudah terdaftar.');
     }
 
-    // Hashing password menggunakan bcrypt dengan salt rounds = 10
     const hashedPassword = await bcrypt.hash(dto.password, 10);
 
     const user = await this.prisma.user.create({

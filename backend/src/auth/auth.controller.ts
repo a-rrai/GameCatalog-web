@@ -23,7 +23,7 @@ export class AuthController {
     return this.authService.register(dto);
   }
 
-  // Rate limiting khusus endpoint login: maksimal 5 percobaan per 60 detik
+  // Rate limiting login, maksimal 5 percobaan per 60 detik
   @UseGuards(ThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.OK)
@@ -32,7 +32,6 @@ export class AuthController {
     return this.authService.login(dto);
   }
 
-  // Endpoint privat contoh untuk verifikasi profil dari payload JWT
   @UseGuards(JwtAuthGuard)
   @Get('profile')
   getProfile(@Req() req: any) {
