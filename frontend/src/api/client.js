@@ -8,7 +8,6 @@ export async function apiRequest(endpoint, options = {}) {
     ...(options.headers || {}),
   };
 
-  // Melampirkan JWT ke header Authorization: Bearer <token> jika tersedia
   if (token && !options.skipAuth) {
     headers['Authorization'] = `Bearer ${token}`;
   }

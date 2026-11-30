@@ -8,8 +8,7 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
-  // State Auth Form
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
+  const [authMode, setAuthMode] = useState('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,13 +16,11 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
 
-  // State CRUD Games
   const [games, setGames] = useState([]);
   const [loadingGames, setLoadingGames] = useState(false);
   const [filterStatus, setFilterStatus] = useState('Semua');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // State Modal Form CRUD
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingGame, setEditingGame] = useState(null);
   const [formData, setFormData] = useState({
@@ -172,7 +169,6 @@ export default function App() {
     }
   }
 
-  // Filter daftar game
   const filteredGames = games.filter((g) => {
     const matchStatus = filterStatus === 'Semua' || g.status === filterStatus;
     const matchSearch =
@@ -184,7 +180,6 @@ export default function App() {
   const totalPlaying = games.filter((g) => g.status === 'Sedang Dimainkan').length;
   const totalFinished = games.filter((g) => g.status === 'Selesai').length;
 
-  // TAMPILAN LOGIN / REGISTER
   if (!token) {
     return (
       <div className="auth-wrapper">
@@ -301,7 +296,7 @@ export default function App() {
     );
   }
 
-  // TAMPILAN DASHBOARD PRIVAT (CRUD)
+  // Dashboard
   return (
     <div className="dashboard-container">
       <header className="topbar">
@@ -335,7 +330,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Ringkasan Statistik */}
       <section className="stats-grid">
         <div className="stat-card cream">
           <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>Total Koleksi</span>
@@ -351,7 +345,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* Toolbar Pencarian & Filter */}
       <section className="toolbar">
         <div className="filter-pills">
           {['Semua', 'Wishlist', 'Sedang Dimainkan', 'Selesai'].map((status) => (
@@ -376,7 +369,6 @@ export default function App() {
         />
       </section>
 
-      {/* Daftar Kartu Game */}
       {loadingGames ? (
         <p style={{ fontWeight: 700 }}>Memuat data terproteksi...</p>
       ) : filteredGames.length === 0 ? (
@@ -446,7 +438,6 @@ export default function App() {
         </section>
       )}
 
-      {/* Modal Tambah / Edit Game */}
       {isModalOpen && (
         <div className="modal-backdrop" onClick={() => setIsModalOpen(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
